@@ -1,0 +1,30 @@
+<div class="flex items-center justify-center py-4 md:py-8 flex-wrap">
+  <button
+    type="button"
+    (click)="setFilter('ALL')"
+    class="border border-pink-400 bg-pink-50 focus:ring-2 focus:outline-none focus:ring-pink-400 rounded text-lg font-medium px-5 py-2.5 text-center me-3 mb-3"
+  >
+    All categories
+  </button>
+  <button
+    (click)="setFilter('FAVS')"
+    type="button"
+    class="border border-pink-400 bg-pink-50 focus:ring-2 focus:outline-none focus:ring-pink-400 rounded text-lg font-medium px-5 py-2.5 text-center me-3 mb-3"
+  >
+    Favourites
+  </button>
+  <button
+    (click)="setFilter('WORK')"
+    type="button"
+    class="border border-pink-400 bg-pink-50 focus:ring-2 focus:outline-none focus:ring-pink-400 rounded text-lg font-medium px-5 py-2.5 text-center me-3 mb-3"
+  >
+    Work
+  </button>
+  <button
+    (click)="setFilter('PERSONAL')"
+    type="button"
+    class="border border-pink-400 bg-pink-50 focus:ring-2 focus:outline-none focus:ring-pink-400 rounded text-lg font-medium px-5 py-2.5 text-center me-3 mb-3"
+  >
+    Personal
+  </button>
+</div>

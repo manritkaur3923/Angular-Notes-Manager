@@ -1,0 +1,31 @@
+<!-- Add Note form -->
+<p class="text-2xl text-pink-500 font-bold mb-2">Add A Note</p>
+<div class="w-screen flex justify-center">
+  <app-add-note (addNote)="addNoteToList($event)"></app-add-note>
+</div>
+
+<!-- notes -->
+<p class="text-2xl text-pink-500 font-bold mt-5">Notes List</p>
+
+<!-- Search  bar -->
+<div class="w-screen">
+  <app-search-bar (searchNote)="onSearch($event)"></app-search-bar>
+</div>
+<!-- filter tabs  -->
+<div>
+  <app-filter-tabs (filterChange)="applyFilter($event)"></app-filter-tabs>
+</div>
+<!-- Notes content -->
+@if (filteredNotes.length === 0) {
+  <p class="font-semibold text-center">To Notes to Display</p>
+} @else {
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+    @for (note of filteredNotes; track note) {
+      <app-note-item
+        [note]="note"
+        (deleteNote)="deleteNoteFromList($event)"
+        (toggleNoteFav)="toggleFav($event)"
+      ></app-note-item>
+    }
+  </div>
+}

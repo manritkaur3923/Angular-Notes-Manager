@@ -1,0 +1,25 @@
+<div
+  class="bg-pink-200 hover:bg-pink-300 py-3 px-2 border border-pink-500 hover:shadow-md shadow-inner rounded-lg"
+>
+  <div class="flex justify-between">
+    <h5 class="mb-3 text-2xl font-semibold" [class]="note.fav ? 'text-blue-700 ' : 'text-gray-900'">
+      {{ note.title }}
+    </h5>
+    <div class="w-15 flex justify-between">
+      <i
+        (click)="onToggle(note)"
+        [class]="note.fav ? 'fas fa-heart text-red-500' : 'far fa-heart'"
+        class="text-2xl"
+      ></i>
+      <i class="fas fa-trash text-gray-700 text-2xl" (click)="onDelete(note)"></i>
+    </div>
+  </div>
+  <div class="flex justify-between my-2">
+    <p class="text-body">
+      {{ note.desc }}
+    </p>
+    <p [class]="note.tag === 'WORK' ? 'text-blue-600' : 'text-rose-600'" class="font-semibold">
+      {{ note.tag }}
+    </p>
+  </div>
+</div>

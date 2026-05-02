@@ -1,0 +1,23 @@
+<div class="flex items-center justify-center">
+  <div class="relative w-120">
+    <div class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none">
+      <i class="fas fa-search text-gray-600"></i>
+    </div>
+    <input
+      type="search"
+      id="search"
+      name="searchText"
+      [(ngModel)]="searchText"
+      class="block w-full p-3 ps-9 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+      placeholder="Search"
+      required
+    />
+    <button
+      type="button"
+      class="absolute inset-e-1.5 bottom-1.5 text-white bg-pink-500 border shadow-xs font-medium py-2 rounded text-xs px-3"
+      (click)="onClick(searchText)"
+    >
+      Search
+    </button>
+  </div>
+</div>

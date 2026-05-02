@@ -1,0 +1,50 @@
+<form #noteForm="ngForm" (ngSubmit)="noteForm.valid && onSubmit()" class="mx-5 w-100 lg:w-[30vw] bg-gray-200 py-4 px-5 rounded-lg">
+  <div class="mb-4">
+    <label for="title" class="block text-md font-medium text-heading">Title</label>
+    <input
+      type="text"
+      id="title"
+      name="title"
+      [(ngModel)]="title"
+      required
+      class="bg-neutral-secondary-medium bg-white border text-md rounded-base focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs placeholder:text-body"
+      placeholder="Enter the Title"
+    />
+  </div>
+  <div class="mb-4">
+    <label for="desc" class="block text-md font-medium text-heading">Description</label>
+    <input
+      type="text"
+      id="desc"
+      name="desc"
+      required
+      [(ngModel)]="desc"
+      class="bg-neutral-secondary-medium bg-white border text-md rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+      placeholder="Enter a Description"
+    />
+  </div>
+
+  <div class="mb-4">
+    <label for="tag" class="block text-md font-medium text-heading">Tag</label>
+    <select
+      id="tag"
+      name="tag"
+      [(ngModel)]="tag"
+      class="block w-full px-3 py-2.5 bg-white bg-neutral-secondary-medium border border-default-medium text-heading text-md rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+    >
+      <option selected>Choose a category</option>
+      <option value="WORK">Work</option>
+      <option value="PERSONAL">Personal</option>
+    </select>
+  </div>
+  <div class="text-center">
+    <button
+    [disabled]="noteForm.invalid"
+      type="submit"
+      [class.opacity-50]="noteForm.invalid"
+      class="bg-pink-500 hover:bg-pink-400 py-2 px-3 w-full text-lg font-semibold text-white rounded-lg"
+    >
+      Submit
+    </button>
+  </div>
+</form>
